@@ -147,4 +147,22 @@ public class catalogue {
         public JPanel getPanel() {
             return panel;
         }
+        public void showOfDetails(String title, String description, String image) {
+            ImageIcon icon = new ImageIcon(image);
+            Image scal = icon.getImage().getScaledInstance(200, 150, Image.SCALE_SMOOTH);
+            JLabel labelI = new JLabel(new ImageIcon(scal));
+            JTextArea groupMembers = new JTextArea(description + "\n\nWould you like to add to favorites?");
+            groupMembers.setEditable(false);
+            groupMembers.setLineWrap(true);
+            groupMembers.setWrapStyleWord(true);
+            groupMembers.setBackground(null);
+            Object[] options = {"Add to Favorites", "Close"};
+            int choice = JOptionPane.showOptionDialog(catalogueFrame, new Object[]{labelI, groupMembers},
+                    title, JOptionPane.YES_NO_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, options[1]);
 
+            if (choice == JOptionPane.YES_NO_OPTION) {
+                JOptionPane.showMessageDialog(catalogueFrame, title + "added to favorites");
+            }
+        }
+    }
+}
