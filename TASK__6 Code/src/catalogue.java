@@ -24,3 +24,20 @@ public class catalogue {
         catalogueField.setToolTipText("Search Fruits...");
         panel.add(catalogueField, BorderLayout.CENTER);
         catalogueFrame.add(panel, BorderLayout.NORTH);
+
+        cataloguePanel = new JPanel();
+        cataloguePanel.setLayout(new GridLayout(0, 4, 15, 15));
+        cataloguePanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 10, 10));
+
+        JScrollPane scroll = new JScrollPane(cataloguePanel);
+        scroll.getVerticalScrollBar().setUnitIncrement(16);
+        catalogueFrame.add(scroll, BorderLayout.CENTER);
+
+        itemCards = new ArrayList<>();
+        addItems();
+
+        catalogueField.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
+            public void changedUpdate(javax.swing.event.DocumentEvent e) {
+                filter();
+            }
+
