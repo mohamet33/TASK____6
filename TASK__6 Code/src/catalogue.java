@@ -81,3 +81,70 @@ public class catalogue {
         cataloguePanel.revalidate();
         cataloguePanel.repaint();
     }
+
+    public class ItemCard {
+        public String title;
+        public JPanel panel;
+
+        public ItemCard(String title, String description, String image) {
+            this.title = title;
+
+            panel = new JPanel();
+            panel.setLayout(new BorderLayout());
+            panel.setPreferredSize(new Dimension(180, 250));
+            panel.setBackground(Color.white);
+            panel.setBorder(BorderFactory.createLineBorder(Color.blue, 2));
+            panel.setCursor(new Cursor(Cursor.HAND_CURSOR));
+
+            ImageIcon xoxo = new ImageIcon(image);
+            Image jojo = xoxo.getImage().getScaledInstance(160, 120, Image.SCALE_SMOOTH);
+            JLabel img = new JLabel(new ImageIcon(jojo));
+            img.setHorizontalAlignment(SwingConstants.CENTER);
+            panel.add(img, BorderLayout.NORTH);
+
+            JLabel label = new JLabel(title, SwingConstants.CENTER);
+            label.setFont(new Font("SansSerif", Font.BOLD, 14));
+            label.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+            panel.add(label, BorderLayout.CENTER);
+
+            JTextArea group2 = new JTextArea(description);
+            group2.setLineWrap(true);
+            group2.setWrapStyleWord(true);
+            group2.setEditable(false);
+            group2.setBackground(Color.white);
+            group2.setFont(new Font("SansSerif", Font.BOLD, 12));
+            group2.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+            panel.add(group2, BorderLayout.SOUTH);
+
+            panel.addMouseListener(new MouseAdapter() {
+                @Override
+                public void mouseEntered(MouseEvent e) {
+                    panel.setBorder(BorderFactory.createLineBorder(new Color(100, 149, 237), 3));
+                }
+
+                @Override
+                public void mouseExited(MouseEvent e) {
+                    panel.setBorder(BorderFactory.createLineBorder(Color.LIGHT_GRAY, 2));
+                }
+
+                @Override
+                public void mouseClicked(MouseEvent e) {
+                    showOfDetails(title, description, image);
+                }
+            });
+
+            JButton button = new JButton("View More");
+            button.addActionListener(e -> showOfDetails(title, description, image));
+            JPanel buttonP = new JPanel();
+            buttonP.add(button);
+            panel.add(buttonP, BorderLayout.PAGE_END);
+        }
+
+        public String getTitle() {
+            return title;
+        }
+
+        public JPanel getPanel() {
+            return panel;
+        }
+
