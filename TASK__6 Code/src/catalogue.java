@@ -52,3 +52,13 @@ public class catalogue {
         catalogueFrame.setVisible(true);
     }
 
+    public void addItems() {
+        addCard("Apple", "A sweet red fruit rich in fiber and vitamin C.", "src/images/apple.jpg");
+        addCard("Banana", "A soft, yellow tropical fruit high in potassium.", "src/images/banana.jpg");
+        addCard("Orange", "A juicy citrus fruit loaded with vitamin C.", "src/images/orange.jpg");
+        addCard("Mango", "A tropical delight known as the king of fruits.", "src/images/mango.jpg");
+        addCard("Grapes", "Small, juicy fruits that grow in bunches.", "src/images/grapes.jpg");
+        addCard("Pineapple", "A spiky tropical fruit with tangy taste.", "src/images/pineapple.jpg");
+        addCard("Watermelon", "A large green fruit with sweet red flesh.", "src/images/watermelon.jpg");
+        addCard("Strawberry", "A red heart-shaped fruit loved worldwide.", "src/images/strawberry.jpg");
+    }
