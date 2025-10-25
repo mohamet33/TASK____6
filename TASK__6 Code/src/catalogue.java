@@ -62,3 +62,22 @@ public class catalogue {
         addCard("Watermelon", "A large green fruit with sweet red flesh.", "src/images/watermelon.jpg");
         addCard("Strawberry", "A red heart-shaped fruit loved worldwide.", "src/images/strawberry.jpg");
     }
+
+    public void addCard(String title, String description, String image) {
+        ItemCard xo = new ItemCard(title, description, image);
+        itemCards.add(xo);
+        cataloguePanel.add(xo.getPanel());
+    }
+
+    public void filter() {
+        String key = catalogueField.getText().toLowerCase();
+        cataloguePanel.removeAll();
+        for (ItemCard xo : itemCards) {
+            if (xo.getTitle().toLowerCase().contains(key)) {
+                cataloguePanel.add(xo.getPanel());
+            }
+        }
+
+        cataloguePanel.revalidate();
+        cataloguePanel.repaint();
+    }
