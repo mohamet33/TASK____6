@@ -40,4 +40,15 @@ public class catalogue {
             public void changedUpdate(javax.swing.event.DocumentEvent e) {
                 filter();
             }
+            public void removeUpdate(javax.swing.event.DocumentEvent e) {
+                filter();
+            }
+
+            public void insertUpdate(javax.swing.event.DocumentEvent e) {
+                filter();
+            }
+        });
+
+        catalogueFrame.setVisible(true);
+    }
 
